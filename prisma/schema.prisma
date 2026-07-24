@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  nama      String
+  email     String   @unique
+  password  String // nanti di-hash pake bcrypt
+  role      String   @default("pasien") // pasien | admin | dokter
+  noHp      String?
+  createdAt DateTime @default(now())
+
+  bookings Booking[]
+  dokter   Dokter?
+}
+
+model Dokter {
+  id           Int      @id @default(autoincrement())
+  userId       Int      @unique
+  user         User     @relation(fields: [userId], references: [id])
+  spesialisasi String
+  deskripsi    String?
+  createdAt    DateTime @default(now())
+
+  jadwals  Jadwal[]
+  bookings Booking[]
+}
+
+model Jadwal {
+  id         Int    @id @default(autoincrement())
+  dokterId   Int
+  dokter     Dokter @relation(fields: [dokterId], references: [id])
+  hari       Int // 0=minggu, 1=senin ... 6=sabtu
+  jamMulai   String // format "08:00"
+  jamSelesai String // format "16:00"
+  kuota      Int    @default(10)
+
+  createdAt DateTime @default(now())
+}
+
+model Booking {
+  id        Int      @id @default(autoincrement())
+  pasienId  Int
+  pasien    User     @relation(fields: [pasienId], references: [id])
+  dokterId  Int
+  dokter    Dokter   @relation(fields: [dokterId], references: [id])
+  tanggal   DateTime // tanggal booking
+  jam       String // format "09:00"
+  status    String   @default("pending") // pending | confirmed | canceled | done
+  createdAt DateTime @default(now())
+}
