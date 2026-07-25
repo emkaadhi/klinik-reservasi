@@ -240,8 +240,8 @@ export type BookingWhereInput = {
   jam?: Prisma.StringFilter<"Booking"> | string
   status?: Prisma.StringFilter<"Booking"> | string
   createdAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
-  pasien?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   dokter?: Prisma.XOR<Prisma.DokterScalarRelationFilter, Prisma.DokterWhereInput>
+  pasien?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
 
 export type BookingOrderByWithRelationInput = {
@@ -252,8 +252,8 @@ export type BookingOrderByWithRelationInput = {
   jam?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  pasien?: Prisma.UserOrderByWithRelationInput
   dokter?: Prisma.DokterOrderByWithRelationInput
+  pasien?: Prisma.UserOrderByWithRelationInput
 }
 
 export type BookingWhereUniqueInput = Prisma.AtLeast<{
@@ -267,8 +267,8 @@ export type BookingWhereUniqueInput = Prisma.AtLeast<{
   jam?: Prisma.StringFilter<"Booking"> | string
   status?: Prisma.StringFilter<"Booking"> | string
   createdAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
-  pasien?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   dokter?: Prisma.XOR<Prisma.DokterScalarRelationFilter, Prisma.DokterWhereInput>
+  pasien?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id">
 
 export type BookingOrderByWithAggregationInput = {
@@ -304,8 +304,8 @@ export type BookingCreateInput = {
   jam: string
   status?: string
   createdAt?: Date | string
-  pasien: Prisma.UserCreateNestedOneWithoutBookingsInput
   dokter: Prisma.DokterCreateNestedOneWithoutBookingsInput
+  pasien: Prisma.UserCreateNestedOneWithoutBookingsInput
 }
 
 export type BookingUncheckedCreateInput = {
@@ -323,8 +323,8 @@ export type BookingUpdateInput = {
   jam?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pasien?: Prisma.UserUpdateOneRequiredWithoutBookingsNestedInput
   dokter?: Prisma.DokterUpdateOneRequiredWithoutBookingsNestedInput
+  pasien?: Prisma.UserUpdateOneRequiredWithoutBookingsNestedInput
 }
 
 export type BookingUncheckedUpdateInput = {
@@ -679,8 +679,8 @@ export type BookingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   jam?: boolean
   status?: boolean
   createdAt?: boolean
-  pasien?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   dokter?: boolean | Prisma.DokterDefaultArgs<ExtArgs>
+  pasien?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["booking"]>
 
 export type BookingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -691,8 +691,8 @@ export type BookingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   jam?: boolean
   status?: boolean
   createdAt?: boolean
-  pasien?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   dokter?: boolean | Prisma.DokterDefaultArgs<ExtArgs>
+  pasien?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["booking"]>
 
 export type BookingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -703,8 +703,8 @@ export type BookingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   jam?: boolean
   status?: boolean
   createdAt?: boolean
-  pasien?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   dokter?: boolean | Prisma.DokterDefaultArgs<ExtArgs>
+  pasien?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["booking"]>
 
 export type BookingSelectScalar = {
@@ -719,23 +719,23 @@ export type BookingSelectScalar = {
 
 export type BookingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "pasienId" | "dokterId" | "tanggal" | "jam" | "status" | "createdAt", ExtArgs["result"]["booking"]>
 export type BookingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  pasien?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   dokter?: boolean | Prisma.DokterDefaultArgs<ExtArgs>
+  pasien?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type BookingIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  pasien?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   dokter?: boolean | Prisma.DokterDefaultArgs<ExtArgs>
+  pasien?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type BookingIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  pasien?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   dokter?: boolean | Prisma.DokterDefaultArgs<ExtArgs>
+  pasien?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 
 export type $BookingPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Booking"
   objects: {
-    pasien: Prisma.$UserPayload<ExtArgs>
     dokter: Prisma.$DokterPayload<ExtArgs>
+    pasien: Prisma.$UserPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1139,8 +1139,8 @@ readonly fields: BookingFieldRefs;
  */
 export interface Prisma__BookingClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  pasien<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   dokter<T extends Prisma.DokterDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DokterDefaultArgs<ExtArgs>>): Prisma.Prisma__DokterClient<runtime.Types.Result.GetResult<Prisma.$DokterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  pasien<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

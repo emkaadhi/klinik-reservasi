@@ -8,12 +8,12 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
           <h1 className="text-xl font-bold text-blue-700">🏥 Klinik Sehat</h1>
           <div className="flex gap-3">
-            <button className="px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+            <Link href="/auth/login" className="px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700">
               Login
-            </button>
-            <button className="px-4 py-2 text-sm border border-blue-600 text-blue-600 rounded-lg hover:bg-blue-50">
+            </Link>
+            <Link href="/auth/register" className="px-4 py-2 text-sm border border-blue-600 text-blue-600 rounded-lg hover:bg-blue-50">
               Daftar
-            </button>
+            </Link>
           </div>
         </div>
       </nav>

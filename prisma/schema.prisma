@@ -8,50 +8,47 @@ datasource db {
 }
 
 model User {
-  id        Int      @id @default(autoincrement())
+  id        Int       @id @default(autoincrement())
   nama      String
-  email     String   @unique
-  password  String // nanti di-hash pake bcrypt
-  role      String   @default("pasien") // pasien | admin | dokter
+  email     String    @unique
+  password  String
+  role      String    @default("pasien")
   noHp      String?
-  createdAt DateTime @default(now())
-
-  bookings Booking[]
-  dokter   Dokter?
+  createdAt DateTime  @default(now())
+  bookings  Booking[]
+  dokter    Dokter?
 }
 
 model Dokter {
-  id           Int      @id @default(autoincrement())
-  userId       Int      @unique
-  user         User     @relation(fields: [userId], references: [id])
+  id           Int       @id @default(autoincrement())
+  userId       Int       @unique
   spesialisasi String
   deskripsi    String?
-  createdAt    DateTime @default(now())
-
-  jadwals  Jadwal[]
-  bookings Booking[]
+  createdAt    DateTime  @default(now())
+  bookings     Booking[]
+  user         User      @relation(fields: [userId], references: [id])
+  jadwals      Jadwal[]
 }
 
 model Jadwal {
-  id         Int    @id @default(autoincrement())
+  id         Int      @id @default(autoincrement())
   dokterId   Int
-  dokter     Dokter @relation(fields: [dokterId], references: [id])
-  hari       Int // 0=minggu, 1=senin ... 6=sabtu
-  jamMulai   String // format "08:00"
-  jamSelesai String // format "16:00"
-  kuota      Int    @default(10)
-
-  createdAt DateTime @default(now())
+  hari       Int
+  jamMulai   String
+  jamSelesai String
+  kuota      Int      @default(10)
+  createdAt  DateTime @default(now())
+  dokter     Dokter   @relation(fields: [dokterId], references: [id])
 }
 
 model Booking {
   id        Int      @id @default(autoincrement())
   pasienId  Int
-  pasien    User     @relation(fields: [pasienId], references: [id])
   dokterId  Int
-  dokter    Dokter   @relation(fields: [dokterId], references: [id])
-  tanggal   DateTime // tanggal booking
-  jam       String // format "09:00"
-  status    String   @default("pending") // pending | confirmed | canceled | done
+  tanggal   DateTime
+  jam       String
+  status    String   @default("pending")
   createdAt DateTime @default(now())
+  dokter    Dokter   @relation(fields: [dokterId], references: [id])
+  pasien    User     @relation(fields: [pasienId], references: [id])
 }

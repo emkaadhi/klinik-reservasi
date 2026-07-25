@@ -220,9 +220,9 @@ export type DokterWhereInput = {
   spesialisasi?: Prisma.StringFilter<"Dokter"> | string
   deskripsi?: Prisma.StringNullableFilter<"Dokter"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Dokter"> | Date | string
+  bookings?: Prisma.BookingListRelationFilter
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   jadwals?: Prisma.JadwalListRelationFilter
-  bookings?: Prisma.BookingListRelationFilter
 }
 
 export type DokterOrderByWithRelationInput = {
@@ -231,9 +231,9 @@ export type DokterOrderByWithRelationInput = {
   spesialisasi?: Prisma.SortOrder
   deskripsi?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  bookings?: Prisma.BookingOrderByRelationAggregateInput
   user?: Prisma.UserOrderByWithRelationInput
   jadwals?: Prisma.JadwalOrderByRelationAggregateInput
-  bookings?: Prisma.BookingOrderByRelationAggregateInput
 }
 
 export type DokterWhereUniqueInput = Prisma.AtLeast<{
@@ -245,9 +245,9 @@ export type DokterWhereUniqueInput = Prisma.AtLeast<{
   spesialisasi?: Prisma.StringFilter<"Dokter"> | string
   deskripsi?: Prisma.StringNullableFilter<"Dokter"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Dokter"> | Date | string
+  bookings?: Prisma.BookingListRelationFilter
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   jadwals?: Prisma.JadwalListRelationFilter
-  bookings?: Prisma.BookingListRelationFilter
 }, "id" | "userId">
 
 export type DokterOrderByWithAggregationInput = {
@@ -278,9 +278,9 @@ export type DokterCreateInput = {
   spesialisasi: string
   deskripsi?: string | null
   createdAt?: Date | string
+  bookings?: Prisma.BookingCreateNestedManyWithoutDokterInput
   user: Prisma.UserCreateNestedOneWithoutDokterInput
   jadwals?: Prisma.JadwalCreateNestedManyWithoutDokterInput
-  bookings?: Prisma.BookingCreateNestedManyWithoutDokterInput
 }
 
 export type DokterUncheckedCreateInput = {
@@ -289,17 +289,17 @@ export type DokterUncheckedCreateInput = {
   spesialisasi: string
   deskripsi?: string | null
   createdAt?: Date | string
-  jadwals?: Prisma.JadwalUncheckedCreateNestedManyWithoutDokterInput
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutDokterInput
+  jadwals?: Prisma.JadwalUncheckedCreateNestedManyWithoutDokterInput
 }
 
 export type DokterUpdateInput = {
   spesialisasi?: Prisma.StringFieldUpdateOperationsInput | string
   deskripsi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bookings?: Prisma.BookingUpdateManyWithoutDokterNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutDokterNestedInput
   jadwals?: Prisma.JadwalUpdateManyWithoutDokterNestedInput
-  bookings?: Prisma.BookingUpdateManyWithoutDokterNestedInput
 }
 
 export type DokterUncheckedUpdateInput = {
@@ -308,8 +308,8 @@ export type DokterUncheckedUpdateInput = {
   spesialisasi?: Prisma.StringFieldUpdateOperationsInput | string
   deskripsi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  jadwals?: Prisma.JadwalUncheckedUpdateManyWithoutDokterNestedInput
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutDokterNestedInput
+  jadwals?: Prisma.JadwalUncheckedUpdateManyWithoutDokterNestedInput
 }
 
 export type DokterCreateManyInput = {
@@ -442,8 +442,8 @@ export type DokterCreateWithoutUserInput = {
   spesialisasi: string
   deskripsi?: string | null
   createdAt?: Date | string
-  jadwals?: Prisma.JadwalCreateNestedManyWithoutDokterInput
   bookings?: Prisma.BookingCreateNestedManyWithoutDokterInput
+  jadwals?: Prisma.JadwalCreateNestedManyWithoutDokterInput
 }
 
 export type DokterUncheckedCreateWithoutUserInput = {
@@ -451,8 +451,8 @@ export type DokterUncheckedCreateWithoutUserInput = {
   spesialisasi: string
   deskripsi?: string | null
   createdAt?: Date | string
-  jadwals?: Prisma.JadwalUncheckedCreateNestedManyWithoutDokterInput
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutDokterInput
+  jadwals?: Prisma.JadwalUncheckedCreateNestedManyWithoutDokterInput
 }
 
 export type DokterCreateOrConnectWithoutUserInput = {
@@ -475,8 +475,8 @@ export type DokterUpdateWithoutUserInput = {
   spesialisasi?: Prisma.StringFieldUpdateOperationsInput | string
   deskripsi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  jadwals?: Prisma.JadwalUpdateManyWithoutDokterNestedInput
   bookings?: Prisma.BookingUpdateManyWithoutDokterNestedInput
+  jadwals?: Prisma.JadwalUpdateManyWithoutDokterNestedInput
 }
 
 export type DokterUncheckedUpdateWithoutUserInput = {
@@ -484,16 +484,16 @@ export type DokterUncheckedUpdateWithoutUserInput = {
   spesialisasi?: Prisma.StringFieldUpdateOperationsInput | string
   deskripsi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  jadwals?: Prisma.JadwalUncheckedUpdateManyWithoutDokterNestedInput
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutDokterNestedInput
+  jadwals?: Prisma.JadwalUncheckedUpdateManyWithoutDokterNestedInput
 }
 
 export type DokterCreateWithoutJadwalsInput = {
   spesialisasi: string
   deskripsi?: string | null
   createdAt?: Date | string
-  user: Prisma.UserCreateNestedOneWithoutDokterInput
   bookings?: Prisma.BookingCreateNestedManyWithoutDokterInput
+  user: Prisma.UserCreateNestedOneWithoutDokterInput
 }
 
 export type DokterUncheckedCreateWithoutJadwalsInput = {
@@ -525,8 +525,8 @@ export type DokterUpdateWithoutJadwalsInput = {
   spesialisasi?: Prisma.StringFieldUpdateOperationsInput | string
   deskripsi?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneRequiredWithoutDokterNestedInput
   bookings?: Prisma.BookingUpdateManyWithoutDokterNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutDokterNestedInput
 }
 
 export type DokterUncheckedUpdateWithoutJadwalsInput = {
@@ -594,13 +594,13 @@ export type DokterUncheckedUpdateWithoutBookingsInput = {
  */
 
 export type DokterCountOutputType = {
-  jadwals: number
   bookings: number
+  jadwals: number
 }
 
 export type DokterCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  jadwals?: boolean | DokterCountOutputTypeCountJadwalsArgs
   bookings?: boolean | DokterCountOutputTypeCountBookingsArgs
+  jadwals?: boolean | DokterCountOutputTypeCountJadwalsArgs
 }
 
 /**
@@ -616,15 +616,15 @@ export type DokterCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exten
 /**
  * DokterCountOutputType without action
  */
-export type DokterCountOutputTypeCountJadwalsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.JadwalWhereInput
+export type DokterCountOutputTypeCountBookingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BookingWhereInput
 }
 
 /**
  * DokterCountOutputType without action
  */
-export type DokterCountOutputTypeCountBookingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.BookingWhereInput
+export type DokterCountOutputTypeCountJadwalsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.JadwalWhereInput
 }
 
 
@@ -634,9 +634,9 @@ export type DokterSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   spesialisasi?: boolean
   deskripsi?: boolean
   createdAt?: boolean
+  bookings?: boolean | Prisma.Dokter$bookingsArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   jadwals?: boolean | Prisma.Dokter$jadwalsArgs<ExtArgs>
-  bookings?: boolean | Prisma.Dokter$bookingsArgs<ExtArgs>
   _count?: boolean | Prisma.DokterCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["dokter"]>
 
@@ -668,9 +668,9 @@ export type DokterSelectScalar = {
 
 export type DokterOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "spesialisasi" | "deskripsi" | "createdAt", ExtArgs["result"]["dokter"]>
 export type DokterInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  bookings?: boolean | Prisma.Dokter$bookingsArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   jadwals?: boolean | Prisma.Dokter$jadwalsArgs<ExtArgs>
-  bookings?: boolean | Prisma.Dokter$bookingsArgs<ExtArgs>
   _count?: boolean | Prisma.DokterCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type DokterIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -683,9 +683,9 @@ export type DokterIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
 export type $DokterPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Dokter"
   objects: {
+    bookings: Prisma.$BookingPayload<ExtArgs>[]
     user: Prisma.$UserPayload<ExtArgs>
     jadwals: Prisma.$JadwalPayload<ExtArgs>[]
-    bookings: Prisma.$BookingPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1087,9 +1087,9 @@ readonly fields: DokterFieldRefs;
  */
 export interface Prisma__DokterClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  bookings<T extends Prisma.Dokter$bookingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Dokter$bookingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   jadwals<T extends Prisma.Dokter$jadwalsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Dokter$jadwalsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JadwalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  bookings<T extends Prisma.Dokter$bookingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Dokter$bookingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1525,30 +1525,6 @@ export type DokterDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
 }
 
 /**
- * Dokter.jadwals
- */
-export type Dokter$jadwalsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Jadwal
-   */
-  select?: Prisma.JadwalSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Jadwal
-   */
-  omit?: Prisma.JadwalOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.JadwalInclude<ExtArgs> | null
-  where?: Prisma.JadwalWhereInput
-  orderBy?: Prisma.JadwalOrderByWithRelationInput | Prisma.JadwalOrderByWithRelationInput[]
-  cursor?: Prisma.JadwalWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.JadwalScalarFieldEnum | Prisma.JadwalScalarFieldEnum[]
-}
-
-/**
  * Dokter.bookings
  */
 export type Dokter$bookingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1570,6 +1546,30 @@ export type Dokter$bookingsArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.BookingScalarFieldEnum | Prisma.BookingScalarFieldEnum[]
+}
+
+/**
+ * Dokter.jadwals
+ */
+export type Dokter$jadwalsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Jadwal
+   */
+  select?: Prisma.JadwalSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Jadwal
+   */
+  omit?: Prisma.JadwalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JadwalInclude<ExtArgs> | null
+  where?: Prisma.JadwalWhereInput
+  orderBy?: Prisma.JadwalOrderByWithRelationInput | Prisma.JadwalOrderByWithRelationInput[]
+  cursor?: Prisma.JadwalWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.JadwalScalarFieldEnum | Prisma.JadwalScalarFieldEnum[]
 }
 
 /**
